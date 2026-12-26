@@ -36,8 +36,10 @@ class LibraryMap extends HTMLElement {
         if (!lib.lat || !lib.lon) return;
         
         const markerEl = document.createElement('div');
-        markerEl.innerHTML = `📍`; // Простейший маркер для теста
-        markerEl.style.cssText = "font-size: 24px; cursor: pointer;";
+        // Присваиваем класс из нашего CSS
+        markerEl.className = 'library-marker'; 
+        // Можно вставить иконку книжки или просто первую букву библиотеки
+        markerEl.innerHTML = `📚`; 
         markerEl.title = lib.name;
 
         map.addChild(new YMapMarker({ coordinates: [lib.lon, lib.lat] }, markerEl));
