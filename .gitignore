@@ -1,0 +1,16 @@
+# Файлы операционных систем (Windows/Mac)
+.DS_Store
+Thumbs.db
+
+# Логи
+*.log
+# Секреты и ключи
+.env
+*.env
+
+# Виртуальные окружения Python (если вы запускали локально без Docker)
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc

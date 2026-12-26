@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Локальный тест виджета Liferay</title>
+    
+    <link rel="stylesheet" href="assets/library-map.css">
+    
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .liferay-column-mock {
+            /* Имитируем колонку на странице Liferay */
+            width: 100%;
+            max-width: 1000px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="liferay-column-mock">
+        <h2>Имитация страницы Liferay</h2>
+        <p>Ниже расположен ваш Custom Element:</p>
+        <library-map></library-map>
+        
+    </div>
+
+    <!-- Подключаем ваш JavaScript-код, как это сделал бы Liferay -->
+    <script src="assets/library-map.js"></script>
+
+</body>
+</html>
