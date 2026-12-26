@@ -25,8 +25,12 @@ class LibraryMap extends HTMLElement {
 
       // Рисуем карту
       const map = new YMap(this._container, {
-        location: { center: [84.9476, 56.4847], zoom: 12 }, // Томск
-        zoomRange: { min: 12, max: 12 },
+        // Меняем центр на Петроградский район (СПб) [долгота, широта]
+        location: { center: [30.3141, 59.9634], zoom: 13 }, 
+        
+        // Ограничиваем зум, чтобы пользователи не "улетели" далеко от района.
+        // Зум 13-14 отлично подходит для показа одного района города.
+        zoomRange: { min: 12, max: 15 }, 
         behaviors: ['drag']
       });
       map.addChild(new YMapDefaultSchemeLayer());
