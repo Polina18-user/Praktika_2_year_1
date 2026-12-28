@@ -1,0 +1,12 @@
+assemble:
+    -   from: ../assets
+        into: static
+
+library-map:
+    name: "Library Map"
+    description: "Интерактивная Яндекс.Карта библиотек ЦБС"
+    type: customElement
+    htmlElementName: library-map
+    urls:
+        - library-map.js
+        - library-map.css

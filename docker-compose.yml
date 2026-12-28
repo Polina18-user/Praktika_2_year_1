@@ -1,0 +1,40 @@
+version: "3.8"
+
+services:
+  # ==========================================
+  # 1. БАЗА ДАННЫХ (PostgreSQL)
+  # ==========================================
+  db:
+    image: postgres:15-alpine
+    container_name: library_db
+    restart: always
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: library_db
+    ports:
+      - "5432:5432" # Прокидываем порт, чтобы можно было подключиться через DBeaver/DataGrip
+    volumes:
+      # Сохраняем данные БД на жесткий диск (чтобы они не исчезли при перезапуске)
+      - pgdata:/var/lib/postgresql/data
+
+  # ==========================================
+  # 2. БЭКЕНД (FastAPI)
+  # ==========================================
+ api:
+  build: ./"backend FastAPI"
+    container_name: library_api
+    restart: always
+    ports:
+      - "8000:8000" # Открываем порт 8000 для запросов от фронтенда (React/Vanilla JS)
+    environment:
+      # FastAPI будет искать БД по имени контейнера 'db'
+      - DATABASE_URL=postgresql://user:password@db:5432/library_db
+      # Вытаскиваем ключ Яндекса из вашего .env файла
+      - YANDEX_MAPS_API_KEY=${YANDEX_MAPS_API_KEY}
+    depends_on:
+      - db # API запустится только ПОСЛЕ того, как запустится БД
+
+# Объявляем "жесткий диск" для базы данных
+volumes:
+  pgdata:
